@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Sprout — AI Habit Tracker",
+  "version": "1.0.0",
+  "description": "Tracks time and messages spent on AI chat tools and gently nudges you toward greener alternatives like Ecosia.",
+  "icons": {
+    "sprout": "icons/sprout.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "sprout": "icons/sprout.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "tabs", "notifications", "alarms"],
+  "host_permissions": [
+    "*://chat.openai.com/*",
+    "*://chatgpt.com/*",
+    "*://claude.ai/*",
+    "*://copilot.microsoft.com/*",
+    "*://gemini.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chat.openai.com/*",
+        "*://chatgpt.com/*",
+        "*://claude.ai/*",
+        "*://copilot.microsoft.com/*",
+        "*://gemini.google.com/*"
+      ],
+      "js": ["site-config.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

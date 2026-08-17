@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sprout</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title">
+        <span class="logo">🌱</span>
+        <h1>Sprout</h1>
+      </div>
+      <p class="subtitle">Your AI usage today</p>
+    </header>
+
+    <section id="totals" class="totals">
+      <div class="total-block">
+        <div class="total-num" id="total-time">0m</div>
+        <div class="total-label">Total time</div>
+      </div>
+      <div class="total-block">
+        <div class="total-num" id="total-messages">0</div>
+        <div class="total-label">Messages</div>
+      </div>
+      <div class="total-block">
+        <div class="total-num" id="total-visits">0</div>
+        <div class="total-label">Visits</div>
+      </div>
+    </section>
+
+    <section id="site-list" class="site-list"></section>
+
+    <section class="goals">
+      <h2>Daily goals</h2>
+      <div class="goal-row">
+        <label for="goal-time">Time per site (min)</label>
+        <input type="number" id="goal-time" min="1" max="600" />
+      </div>
+      <div class="goal-row">
+        <label for="goal-messages">Messages per site</label>
+        <input type="number" id="goal-messages" min="1" max="1000" />
+      </div>
+      <button id="save-goals">Save goals</button>
+      <div id="save-confirm" class="save-confirm">Saved ✓</div>
+    </section>
+
+    <footer>
+      <a href="https://www.ecosia.org" target="_blank" rel="noopener" class="ecosia-link">Search on Ecosia instead 🌱</a>
+      <p class="privacy-note">Everything here stays on your device.</p>
+    </footer>
+  </div>
+  <script src="site-config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
